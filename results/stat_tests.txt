@@ -1,0 +1,76 @@
+1. СТАЦИОНАРНОСТЬ
+   ADF: нулевая гипотеза — единичный корень; KPSS: нулевая — стационарность
+   ряд                                             ADF   p(ADF)     KPSS  p(KPSS)
+   operator aggregate, main panel (46 months)   -2.168    0.218    0.966    <0.01
+   the same, first differences                  -7.020    0.000    0.213    >0.10
+   Алматы, monthly volume                       -1.725    0.418    0.933    <0.01
+   Тараз, monthly volume                        -3.490    0.008    0.374    0.088
+   договорных рядов с историей не менее 24 месяцев: 166
+   из них ADF отвергает единичный корень при 5 %: 101 (61 %)
+   из них KPSS отвергает стационарность при 5 %: 36 (22 %)
+
+2. АВТОКОРРЕЛЯЦИЯ ОСТАТКОВ (Льюнг—Бокс, горизонт один месяц)
+   ряд остатков                                  L = 6   L = 10   L = 12
+   recommended configuration                  8.94 (p=0.18) 10.30 (p=0.41) 11.49 (p=0.49)
+   naive benchmark                            14.52 (p=0.02) 15.97 (p=0.10) 17.03 (p=0.15)
+   simple exponential smoothing               11.31 (p=0.08) 12.55 (p=0.25) 13.98 (p=0.30)
+
+3. ВЫРОВНЕННЫЙ РАНГОВЫЙ ТЕСТ ФРИДМАНА ПО НАЧАЛАМ ОТСЧЁТА
+   h = 1   блоков 31, методов 9: T = 24.66, p = 0.0018
+      метод                                           ранг       z     Холм   Финнер
+      Contract level, no weighting (recommended) [control]  122.29       —        —        —
+      Naive                                         142.90    2.98    0.015    0.006
+      Simple exponential smoothing                  114.05   -1.19    0.937    0.347
+      Damped-trend Holt                             115.35   -1.00    0.950    0.398
+      Theta method                                  122.10   -0.03    1.000    0.978
+      Decomposition and SES                         159.79    5.41    0.000    0.000
+      Three-month mean                              126.29    0.58    1.000    0.612
+      Contract level × two-part weight              188.69    9.58    0.000    0.000
+      Contract level × rescaled two-part weight     168.53    6.67    0.000    0.000
+   h = 3   блоков 29, методов 9: T = 33.46, p = 0.0001
+      метод                                           ранг       z     Холм   Финнер
+      Contract level, no weighting (recommended) [control]  120.17       —        —        —
+      Naive                                         145.00    3.70    0.001    0.001
+      Simple exponential smoothing                   99.98   -3.01    0.010    0.004
+      Damped-trend Holt                             101.59   -2.77    0.017    0.007
+      Theta method                                  112.17   -1.19    0.438    0.246
+      Decomposition and SES                         142.29    3.30    0.005    0.002
+      Three-month mean                              111.93   -1.23    0.438    0.246
+      Contract level × two-part weight              192.16   10.73    0.000    0.000
+      Contract level × rescaled two-part weight     153.71    5.00    0.000    0.000
+   h = 6   блоков 26, методов 9: T = 24.62, p = 0.0018
+      метод                                           ранг       z     Холм   Финнер
+      Contract level, no weighting (recommended) [control]  105.08       —        —        —
+      Naive                                         117.77    1.99    0.231    0.090
+      Simple exponential smoothing                   95.87   -1.45    0.443    0.192
+      Damped-trend Holt                             107.15    0.33    0.744    0.744
+      Theta method                                  117.31    1.92    0.231    0.090
+      Decomposition and SES                         111.56    1.02    0.617    0.344
+      Three-month mean                               91.35   -2.16    0.186    0.080
+      Contract level × two-part weight              168.48    9.96    0.000    0.000
+      Contract level × rescaled two-part weight     142.94    5.95    0.000    0.000
+   h = 12  блоков 20, методов 9: T = 59.28, p = 0.0000
+      метод                                           ранг       z     Холм   Финнер
+      Contract level, no weighting (recommended) [control]   67.05       —        —        —
+      Naive                                          72.15    0.91    1.000    0.452
+      Simple exponential smoothing                   71.83    0.85    1.000    0.452
+      Damped-trend Holt                              80.70    2.43    0.075    0.030
+      Theta method                                   94.65    4.92    0.000    0.000
+      Decomposition and SES                          71.38    0.77    1.000    0.452
+      Three-month mean                               72.75    1.02    1.000    0.447
+      Contract level × two-part weight              165.60   17.56    0.000    0.000
+      Contract level × rescaled two-part weight     118.40    9.15    0.000    0.000
+
+4. ПРОФИЛИ ПРОИЗВОДИТЕЛЬНОСТИ ДОЛАНА—МОРЕ
+   задача — пара «начало отсчёта × горизонт», мера — абсолютная ошибка
+   метод                                            τ=1  τ=1.25   τ=1.5     τ=2  площадь
+   Contract level, no weighting (recommended)     0.075   0.160   0.245   0.387    0.592
+   Naive                                          0.094   0.189   0.245   0.377    0.520
+   Simple exponential smoothing                   0.075   0.151   0.236   0.443    0.613
+   Damped-trend Holt                              0.075   0.151   0.245   0.406    0.572
+   Theta method                                   0.368   0.387   0.425   0.443    0.555
+   Decomposition and SES                          0.047   0.104   0.198   0.387    0.530
+   Three-month mean                               0.066   0.217   0.283   0.434    0.606
+   Contract level × two-part weight               0.123   0.142   0.170   0.236    0.358
+   Contract level × rescaled two-part weight      0.104   0.142   0.179   0.302    0.473
+   рисунок записан: figures/Figure_S2.png
